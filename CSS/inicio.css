@@ -1,0 +1,200 @@
+/* ===== IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #16161f;
+  --border: #2a2a3a;
+  --accent: #c8f135;
+  --accent-dim: rgba(200, 241, 53, 0.12);
+  --text: #f0f0f5;
+  --muted: #6b6b80;
+  --radius: 16px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== BODY ===== */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 24px 20px 80px;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ===== HEADER / USER BAR ===== */
+body > div:first-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 28px;
+  animation: slideDown 0.5s ease both;
+}
+
+body > div:first-of-type > div:nth-child(1) {
+  /* Avatar container */
+}
+
+body > div:first-of-type img:first-of-type {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  display: block;
+}
+
+body > div:first-of-type p {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Plus button */
+body > div:first-of-type a:last-child img {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-dim);
+  border-radius: 50%;
+  padding: 8px;
+  border: 1.5px solid var(--border);
+  transition: background 0.2s, transform 0.2s;
+  display: block;
+}
+
+body > div:first-of-type a:last-child:hover img {
+  background: var(--accent);
+  filter: invert(1);
+  transform: rotate(90deg);
+}
+
+/* ===== ROUTINE SECTION ===== */
+.Tu_rutina {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.6s 0.15s ease both;
+}
+
+/* Accent top bar */
+.Tu_rutina::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.Tu_rutina h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* Day headers from PHP output */
+.Tu_rutina h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 20px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.Tu_rutina h3:first-child {
+  margin-top: 0;
+}
+
+/* Exercise items */
+.Tu_rutina p {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--text);
+}
+
+/* Style each exercise line (br-separated) */
+.Tu_rutina p br + * ,
+.Tu_rutina p {
+  font-weight: 300;
+}
+
+/* Button */
+.Tu_rutina button {
+  margin-top: 28px;
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #0a0a0f;
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.Tu_rutina button::after {
+  content: '→';
+  margin-left: 8px;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.Tu_rutina button:hover {
+  opacity: 0.9;
+}
+
+.Tu_rutina button:hover::after {
+  transform: translateX(4px);
+}
+
+.Tu_rutina button:active {
+  transform: scale(0.98);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
