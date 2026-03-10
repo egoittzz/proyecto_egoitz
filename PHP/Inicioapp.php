@@ -3,6 +3,9 @@ session_start();
 $conectar = mysqli_connect("127.0.0.1", "root", "", "app_egoitz");
 $usuario = $_SESSION['usuario'];
 $foto_usuario = mysqli_query($conectar, "SELECT UPPER(nombre),imagen FROM usuarios where nombre = '$usuario'");
+$sacar_id_usuario = mysqli_query($conectar ,"SELECT id FROM USUARIOS WHERE nombre = '$usuario' ");
+$id_usuario=mysqli_fetch_array($sacar_id_usuario);
+$id = $id_usuario['id'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -36,17 +39,16 @@ $foto_usuario = mysqli_query($conectar, "SELECT UPPER(nombre),imagen FROM usuari
     ?>
     <section class="Tu_rutina">
         <h2>Tu Rutina</h2>
+        <script src="../JS/Grafico.js"></script>
         <p>
             <?php
-            $seleccionar_rutina_ordenada = mysqli_query($conectar, "SELECT ejercicios.nombre_ejercicio, rutina_diaria.fecha FROM rutina_diaria INNER JOIN ejercicios ON ejercicios.id = rutina_diaria.ejercicio_id ORDER BY rutina_diaria.fecha ASC, ejercicios.nombre_ejercicio ASC");
+            $seleccionar_rutina_ordenada = mysqli_query($conectar, "SELECT ejercicios.nombre_ejercicio, rutina_diaria.fecha FROM rutina_diaria INNER JOIN ejercicios ON ejercicios.id = rutina_diaria.ejercicio_id WHERE rutina_diaria.usuario_id = '$id' ORDER BY rutina_diaria.fecha ASC, ejercicios.nombre_ejercicio ASC");
             $fecha_actual = '';
 
             while ($fila = mysqli_fetch_assoc($seleccionar_rutina_ordenada)) {
-                if ($fila['fecha'] !== $fecha_actual) {
-                    $fecha_actual = $fila['fecha'];
-                    echo "<h3>" . htmlspecialchars($fecha_actual) . "</h3>";
-                }
-                echo "- " . htmlspecialchars($fila['nombre_ejercicio']) . "<br>";
+            
+                echo "<p> - ".$fila['nombre_ejercicio']."</p>"." ";
+                echo "<input type='checkbox' onclick='marcar(this)'> <br>";
             }
             ?>
 
